@@ -1,0 +1,3081 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cariño Mío Café</title>
+    <meta
+      name="description"
+      content="Cariño Mío Café Galería: café de especialidad, arte, música en vivo, talleres creativos y pet friendly."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fredoka:wdth,wght@75..125,300..700&family=Reenie+Beanie&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /*
+VOICE: cálido, juguetón y cercano, igual que su Instagram ("¡Deli deli!").
+IDEA: la carta del café vuelta página: rayas crema-salvia de sus stories y rótulos redondos con la letra en bucle del logo.
+PICTURE: wordmark gigante "cariño mío" con la r en bucle y la foto real del patio en arco montada encima.
+COLOUR and TYPE: rosa del logo domina, olivo apoya, mostaza y turquesa del local como chispas. Fredoka (eje de ancho) + Figtree; Reenie Beanie solo para notas a mano.
+LAYOUT: bandas a todo lo ancho (rosa, crema, rayas, olivo profundo), contenido a 1240px alineado a la izquierda.
+*/
+      :root {
+        color-scheme: light dark;
+        --crema: light-dark(#fbf7ec, #1e1f16);
+        --raya: light-dark(#eff1dc, #24251a);
+        --papel: light-dark(#fffdf8, #2a2b20);
+        --rosa: light-dark(#ebb9c7, #3a2830);
+        --rosa-suave: light-dark(#f8e2e9, #30242a);
+        --rosa-display: light-dark(#d98fa8, #ebb9c7);
+        --wm: light-dark(#84813e, #ebb9c7);
+        --olivo: light-dark(#7a7738, #c6c27f);
+        --tinta: light-dark(#36341a, #f1eadb);
+        --tinta-2: light-dark(#5c5a34, #cbc4af);
+        --hoja: light-dark(#4a4823, #14150e);
+        --hoja-tinta: #f6efdf;
+        --mostaza: #d2b64c;
+        --turquesa: light-dark(#2b7a81, #74c5ca);
+        --linea: light-dark(#d9d6bb, #3b3c2d);
+        --btn: light-dark(#4a4823, #ebb9c7);
+        --btn-tinta: light-dark(#fbf7ec, #2a1d22);
+        --f-disp:
+          "Fredoka", ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+        --f-txt: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --f-mano: "Reenie Beanie", "Segoe Print", "Bradley Hand", cursive;
+        --ancho: 1240px;
+        --chip: #ebb9c7;
+        --dot: light-dark(#ebb9c7, #2a1d22);
+        --dot-tinta: light-dark(#4a4823, #ebb9c7);
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html {
+        scroll-padding-top: 84px;
+        -webkit-text-size-adjust: 100%;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+      body {
+        margin: 0;
+        background: var(--crema);
+        color: var(--tinta);
+        font: 17px/1.6 var(--f-txt);
+        overflow-x: clip;
+      }
+      img {
+        display: block;
+        max-width: 100%;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--turquesa);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .wrap {
+        max-width: var(--ancho);
+        margin-inline: auto;
+      }
+      .band {
+        padding: clamp(56px, 8vw, 112px) max(5vw, 18px);
+      }
+      .rayas {
+        background: repeating-linear-gradient(
+          90deg,
+          var(--crema) 0 46px,
+          var(--raya) 46px 92px
+        );
+      }
+      h2,
+      h3 {
+        font-family: var(--f-disp);
+        margin: 0;
+        text-wrap: balance;
+      }
+      h2 {
+        word-spacing: 0.08em;
+        font-size: clamp(36px, 5.2vw, 58px);
+        line-height: 1.02;
+        font-weight: 650;
+        font-variation-settings: "wdth" 80;
+        color: var(--olivo);
+        letter-spacing: -0.01em;
+      }
+      h3 {
+        font-size: 22px;
+        line-height: 1.2;
+        font-weight: 600;
+      }
+      .mano {
+        font-family: var(--f-mano);
+        font-size: 34px;
+        line-height: 1;
+        color: var(--rosa-display);
+        display: block;
+        transform: rotate(-4deg);
+        transform-origin: left;
+        margin-bottom: -2px;
+      }
+      .lead {
+        font-size: clamp(18px, 1.6vw, 20px);
+        max-width: 58ch;
+        color: var(--tinta-2);
+      }
+      .head {
+        display: grid;
+        gap: 14px;
+        margin-bottom: clamp(32px, 4vw, 56px);
+      }
+      .ic {
+        width: 1em;
+        height: 1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+
+      /* Botones píldora con círculo de flecha (More Nutrition) */
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 50px;
+        padding: 6px 22px 6px 6px;
+        border-radius: 999px;
+        background: var(--btn);
+        color: var(--btn-tinta);
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        border: 2px solid var(--btn);
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          background 0.2s,
+          color 0.2s;
+      }
+      .pill .dot {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: var(--dot);
+        color: var(--dot-tinta);
+        font-size: 18px;
+        transition: transform 0.2s;
+      }
+      .pill:hover .dot {
+        transform: rotate(-45deg);
+      }
+      .pill:active {
+        transform: scale(0.97);
+      }
+      .pill.alt {
+        background: transparent;
+        color: var(--tinta);
+        border-color: currentColor;
+      }
+      .pill.alt .dot {
+        background: var(--btn);
+        color: var(--btn-tinta);
+      }
+      .pill.solo {
+        padding: 6px 22px;
+      }
+
+      /* Header */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: color-mix(in srgb, var(--crema) 88%, transparent);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        transition: box-shadow 0.2s;
+      }
+      .top.scrolled {
+        box-shadow: 0 1px 0 var(--linea);
+      }
+      .top .wrap {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 10px max(5vw, 18px);
+        max-width: calc(var(--ancho) + 10vw);
+      }
+      .logo {
+        display: block;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+      }
+      .nav {
+        display: flex;
+        gap: 4px;
+        margin-inline: auto;
+        list-style: none;
+        padding: 0;
+        margin-block: 0;
+      }
+      .nav a {
+        display: block;
+        padding: 10px 12px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 15.5px;
+      }
+      .nav a:hover {
+        background: var(--rosa-suave);
+      }
+      .ig {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        font-size: 22px;
+        text-decoration: none;
+      }
+      .ig:hover {
+        background: var(--rosa-suave);
+      }
+      .burger {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: none;
+        border-radius: 50%;
+        font-size: 24px;
+        cursor: pointer;
+      }
+      @media (max-width: 1020px) {
+        .burger {
+          display: grid;
+          place-items: center;
+          margin-left: auto;
+        }
+        .top .pill {
+          display: none;
+        }
+        .nav {
+          position: absolute;
+          inset: 100% 0 auto;
+          flex-direction: column;
+          background: var(--crema);
+          padding: 8px max(5vw, 18px) 20px;
+          border-bottom: 1px solid var(--linea);
+          display: none;
+        }
+        .nav.open {
+          display: flex;
+        }
+        .nav a {
+          font-size: 20px;
+          font-family: var(--f-disp);
+          padding: 12px;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        --wms: clamp(64px, 18.4vw, 266px);
+        background: var(--rosa);
+        padding-bottom: clamp(40px, 5vw, 72px);
+        position: relative;
+      }
+      .wm {
+        font-family: var(--f-disp);
+        font-weight: 620;
+        font-variation-settings: "wdth" 100;
+        font-size: var(--wms);
+        line-height: 0.86;
+        letter-spacing: -0.025em;
+        color: var(--wm);
+        margin: 0;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 0.2em;
+      }
+      .wm .w {
+        white-space: nowrap;
+      }
+      .wm i {
+        font-style: normal;
+        display: inline-block;
+      }
+      .wm .lp svg {
+        width: 0.5em;
+        height: 1em;
+        vertical-align: -0.25em;
+        margin-inline: 0.005em;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+        gap: clamp(24px, 4vw, 64px);
+        align-items: center;
+        margin-top: clamp(20px, 2vw, 28px);
+      }
+      .tagline {
+        font-family: var(--f-disp);
+        font-weight: 500;
+        font-size: clamp(23px, 2.4vw, 30px);
+        line-height: 1.25;
+        max-width: 22ch;
+        margin: 0 0 28px;
+        color: var(--tinta);
+      }
+      .ctas {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .arch {
+        position: relative;
+        z-index: 1;
+        justify-self: end;
+        width: 100%;
+        margin-top:calc(var(--wms) * -.25)
+      }
+      .arch img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1/1.02;
+        object-fit: cover;
+        object-position: 50% 75%;
+        border-radius: 999px 999px 28px 28px;
+        border: 6px solid var(--papel);
+        box-shadow: 0 18px 40px -18px rgb(60 40 30 / 0.45);
+      }
+      .note {
+        position: absolute;
+        font-family: var(--f-mano);
+        font-size: 36px;
+        line-height: 1;
+        color: var(--tinta);
+        white-space: nowrap;
+      }
+      .note-pet {
+        left: -150px;
+        bottom: 16%;
+        transform: rotate(-9deg);
+      }
+      .note-pet svg {
+        position: absolute;
+        left: 62px;
+        top: 28px;
+        width: 70px;
+        height: 46px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+      }
+      .fleco {
+        height: 22px;
+        background: radial-gradient(
+            circle at 50% 0,
+            var(--rosa) 11px,
+            transparent 11.5px
+          )
+          0 0/30px 22px repeat-x;
+      }
+      @media (max-width: 760px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+        .arch {
+          justify-self: stretch;
+          width: 100%;
+          margin-top: 0;
+          order: -1;
+        }
+        .arch img {
+          aspect-ratio: 1/1;
+        }
+        .note-pet {
+          left: auto;
+          right: 6px;
+          top: auto;
+          bottom: -20px;
+          background: var(--papel);
+          padding: 6px 12px 2px;
+          border-radius: 12px;
+          transform: rotate(-4deg);
+        }
+        .note-pet svg {
+          display: none;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero {
+          --wms: clamp(60px, 25vw, 160px);
+        }
+        .wm {
+          row-gap: 0.04em;
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .wm i {
+          animation: sube 0.7s cubic-bezier(0.2, 0.8, 0.2, 1.2) both;
+          animation-delay: calc(var(--i) * 55ms);
+        }
+        .arch {
+          animation: aparece 0.8s 0.35s both;
+        }
+        .note-pet {
+          animation: aparece 0.6s 0.9s both;
+        }
+        @keyframes sube {
+          from {
+            transform: translateY(55%);
+            opacity: 0;
+          }
+        }
+        @keyframes aparece {
+          from {
+            opacity: 0;
+            translate: 0 18px;
+          }
+        }
+      }
+
+      /* Beneficios */
+      .ben-row {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .ben-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 150px;
+        width: 100%;
+        pointer-events: none;
+      }
+      .ben-line path {
+        fill: none;
+        stroke: var(--olivo);
+        stroke-width: 2;
+        stroke-dasharray: 2 9;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+      }
+      .ben {
+        position: relative;
+        text-align: center;
+        display: grid;
+        justify-items: center;
+        gap: 6px;
+      }
+      .ben .c {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 58px;
+        color: var(--olivo);
+        background: var(--papel);
+        box-shadow: 0 0 0 10px var(--crema);
+        margin-bottom: 14px;
+      }
+      .ben:nth-child(3) .c {
+        background: var(--rosa);
+      }
+      .ben:nth-child(5) .c {
+        background: var(--rosa);
+      }
+      .ben .c .ic {
+        stroke-width: 1.3;
+      }
+      .ben p {
+        margin: 0;
+        color: var(--tinta-2);
+        font-size: 16px;
+        max-width: 24ch;
+      }
+      @media (max-width: 860px) {
+        .ben-row {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 40px;
+        }
+        .ben-line {
+          display: none;
+        }
+        .ben .c {
+          width: 120px;
+          height: 120px;
+          font-size: 46px;
+        }
+      }
+
+      /* Nuestro espacio */
+      .espacio-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: clamp(24px, 5vw, 80px);
+        align-items: end;
+        margin-bottom: clamp(32px, 4vw, 56px);
+      }
+      .espacio-head .lead {
+        margin: 0;
+      }
+      .mosaic {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: clamp(130px, 14vw, 186px);
+        grid-template-areas: "a b c d" "a e c f" "g g h i" "g g h i";
+      }
+      .mosaic button {
+        all: unset;
+        cursor: zoom-in;
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        background: var(--raya);
+      }
+      .mosaic button:focus-visible {
+        outline: 3px solid var(--turquesa);
+        outline-offset: 3px;
+      }
+      .mosaic img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .mosaic button:hover img {
+        transform: scale(1.04);
+      }
+      .mosaic button:nth-child(1) {
+        grid-area: a;
+        border-radius: 999px 999px 20px 20px;
+      }
+      .mosaic button:nth-child(2) {
+        grid-area: b;
+      }
+      .mosaic button:nth-child(3) {
+        grid-area: c;
+      }
+      .mosaic button:nth-child(4) {
+        grid-area: d;
+        border-radius: 50%;
+      }
+      .mosaic button:nth-child(5) {
+        grid-area: e;
+      }
+      .mosaic button:nth-child(6) {
+        grid-area: f;
+      }
+      .mosaic button:nth-child(7) {
+        grid-area: g;
+      }
+      .mosaic button:nth-child(8) {
+        grid-area: h;
+      }
+      .mosaic button:nth-child(9) {
+        grid-area: i;
+        border-radius: 20px 20px 999px 999px;
+      }
+      @media (max-width: 860px) {
+        .espacio-head {
+          grid-template-columns: 1fr;
+        }
+        .mosaic {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          grid-template-areas: none;
+          grid-auto-flow: dense;
+        }
+        .mosaic button:nth-child(n) {
+          grid-area: auto;
+        }
+        .mosaic button:nth-child(1),
+        .mosaic button:nth-child(3) {
+          grid-row: span 2;
+        }
+        .mosaic button:nth-child(7) {
+          grid-column: span 2;
+          grid-row: span 2;
+        }
+      }
+      @media (max-width: 600px) {
+        .mosaic {
+          grid-template-columns: 1fr;
+          grid-auto-rows: 260px;
+        }
+        .mosaic button:nth-child(n) {
+          grid-row: auto;
+          grid-column: auto;
+        }
+      }
+      dialog.lb {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        max-width: min(92vw, 900px);
+        width: 100%;
+        color: #fff;
+      }
+      dialog.lb::backdrop {
+        background: rgb(30 28 16 / 0.86);
+      }
+      .lb figure {
+        margin: 0;
+        display: grid;
+        gap: 12px;
+        justify-items: center;
+      }
+      .lb img {
+        max-height: 78vh;
+        width: auto;
+        border-radius: 18px;
+      }
+      .lb figcaption {
+        font-family: var(--f-disp);
+        font-size: 20px;
+      }
+      .lb-bar {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 14px;
+      }
+      .rnd {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 2px solid currentColor;
+        background: transparent;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .rnd:hover {
+        background: var(--chip);
+        color: #4a4823;
+        border-color: var(--chip);
+      }
+
+      /* Menú */
+      .menu-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+        align-items: end;
+        gap: 24px;
+        margin-bottom: clamp(24px, 3vw, 40px);
+      }
+      .menu-word {
+        font-family: var(--f-disp);
+        font-weight: 650;
+        font-size: clamp(96px, 17vw, 230px);
+        line-height: 0.8;
+        letter-spacing: -0.03em;
+        color: var(--rosa-display);
+        margin: 0;
+      }
+      .menu-word .lp svg {
+        width: 0.56em;
+        height: 1em;
+        vertical-align: -0.25em;
+      }
+      .menu-word .mano {
+        font-size: clamp(34px, 4vw, 52px);
+        color: var(--rosa-display);
+        margin-bottom: 6px;
+        font-weight: 400;
+        letter-spacing: 0;
+      }
+      .menu-sub {
+        font-weight: 600;
+        color: #9b4f6a;
+        color: light-dark(#9b4f6a, #ebb9c7);
+        max-width: 26ch;
+        margin: 18px 0 0;
+        font-size: 17px;
+        line-height: 1.35;
+      }
+      .tazas {
+        width: 100%;
+        max-width: 240px;
+        justify-self: end;
+        color: var(--olivo);
+      }
+
+      .casa {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(
+            0,
+            0.75fr
+          );
+        gap: clamp(20px, 3vw, 44px);
+        align-items: center;
+        background: var(--rosa);
+        border-radius: 40px;
+        padding: clamp(24px, 3.4vw, 48px);
+        margin-bottom: clamp(48px, 6vw, 80px);
+      }
+      .casa h3 {
+        font-size: clamp(30px, 3.4vw, 44px);
+        line-height: 1.02;
+        font-variation-settings: "wdth" 85;
+        font-weight: 650;
+        color: var(--tinta);
+      }
+      .casa .k {
+        font-family: var(--f-mano);
+        font-size: 30px;
+        line-height: 1;
+        color: var(--tinta);
+      }
+      .precio {
+        font-family: var(--f-disp);
+        font-weight: 600;
+        font-size: clamp(40px, 4vw, 54px);
+        line-height: 1;
+        margin: 14px 0 18px;
+        font-variant-numeric: tabular-nums;
+        display: inline-block;
+      }
+      .precio.bump {
+        animation: bump 0.35s;
+      }
+      @keyframes bump {
+        40% {
+          transform: scale(1.08);
+        }
+      }
+      .opts {
+        border: 0;
+        padding: 0;
+        margin: 0 0 14px;
+      }
+      .opts legend {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: var(--tinta-2);
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .chip {
+        position: relative;
+      }
+      .chip input {
+        position: absolute;
+        opacity: 0;
+        inset: 0;
+        cursor: pointer;
+        margin: 0;
+      }
+      .chip span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1.5px solid color-mix(in srgb, var(--tinta) 45%, transparent);
+        font-size: 15px;
+        font-weight: 500;
+        white-space: nowrap;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .chip input:checked + span {
+        background: var(--btn);
+        border-color: var(--btn);
+        color: var(--btn-tinta);
+      }
+      .chip input:focus-visible + span {
+        outline: 3px solid var(--turquesa);
+        outline-offset: 2px;
+      }
+      .taza {
+        width: 100%;
+        max-width: 300px;
+        margin-inline: auto;
+        color: var(--hoja);
+      }
+      .taza .liq {
+        transition: fill 0.45s;
+      }
+      .acomp {
+        display: grid;
+        gap: 12px;
+        align-content: center;
+      }
+      .acomp > p {
+        margin: 0 0 2px;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--tinta-2);
+      }
+      .mini {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        background: var(--papel);
+        border-radius: 999px;
+        padding: 8px 18px 8px 8px;
+      }
+      .mini .c {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--rosa-suave);
+        color: var(--olivo);
+        font-size: 24px;
+        flex: none;
+      }
+      .mini b {
+        display: block;
+        font-family: var(--f-disp);
+        font-weight: 600;
+        font-size: 17px;
+        line-height: 1.15;
+      }
+      .mini small {
+        font-size: 14px;
+        color: var(--tinta-2);
+      }
+      @media (max-width: 980px) {
+        .casa {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+        }
+        .acomp {
+          grid-column: 1/-1;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 640px) {
+        .casa {
+          grid-template-columns: 1fr;
+          border-radius: 28px;
+        }
+        .taza {
+          max-width: 220px;
+          order: -1;
+        }
+        .acomp {
+          grid-template-columns: 1fr;
+        }
+        .menu-head {
+          grid-template-columns: 1fr;
+        }
+        .tazas {
+          display: none;
+        }
+      }
+
+      .grupos {
+        display: inline-flex;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 999px;
+        background: var(--papel);
+        border: 1.5px solid var(--linea);
+        margin-bottom: 18px;
+      }
+      .grupos button {
+        border: 0;
+        background: none;
+        padding: 10px 26px;
+        min-height: 46px;
+        border-radius: 999px;
+        font-family: var(--f-disp);
+        font-weight: 600;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--tinta);
+      }
+      .grupos button[aria-selected="true"] {
+        background: var(--chip);
+        color: #4a4823;
+      }
+      .cats {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        padding: 4px 2px 14px;
+        margin-bottom: 22px;
+        scrollbar-width: thin;
+      }
+      .cats button {
+        flex: none;
+        scroll-snap-align: start;
+        border: 1.5px solid var(--linea);
+        background: var(--papel);
+        border-radius: 999px;
+        padding: 8px 16px;
+        min-height: 44px;
+        font-weight: 500;
+        font-size: 15.5px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .cats button:hover {
+        border-color: var(--olivo);
+      }
+      .cats button[aria-selected="true"] {
+        background: var(--btn);
+        color: var(--btn-tinta);
+        border-color: var(--btn);
+      }
+      .panel {
+        background: var(--papel);
+        border-radius: 32px;
+        padding: clamp(22px, 3.4vw, 48px);
+        border: 1.5px solid var(--linea);
+      }
+      .panel-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 18px;
+        margin-bottom: 26px;
+      }
+      .panel-head h3 {
+        font-size: clamp(32px, 3.6vw, 44px);
+        font-weight: 650;
+        font-variation-settings: "wdth" 78;
+        color: var(--olivo);
+        line-height: 1;
+      }
+      .panel-head p {
+        margin: 0;
+        font-family: var(--f-mano);
+        font-size: 28px;
+        line-height: 1;
+        color: var(--rosa-display);
+      }
+      .items {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+        gap: 22px 44px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .item {
+        padding-bottom: 18px;
+        border-bottom: 1.5px dashed var(--linea);
+      }
+      .item .l1 {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .item h4 {
+        margin: 0;
+        font-family: var(--f-disp);
+        font-weight: 600;
+        font-size: 19px;
+        line-height: 1.2;
+      }
+      .item .fill {
+        flex: 1;
+        border-bottom: 2px dotted
+          color-mix(in srgb, var(--olivo) 55%, transparent);
+        transform: translateY(-4px);
+        min-width: 16px;
+      }
+      .item .p {
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+      .item .kind {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--turquesa);
+        margin-top: 3px;
+      }
+      .item .d {
+        margin: 4px 0 0;
+        font-size: 15px;
+        line-height: 1.45;
+        color: var(--tinta-2);
+      }
+      .item .ps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .item .ps span {
+        font-size: 14px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: var(--rosa-suave);
+        white-space: nowrap;
+      }
+      .item .ps b {
+        font-variant-numeric: tabular-nums;
+      }
+      .menu-nota {
+        margin: 20px 0 0;
+        font-size: 14px;
+        color: var(--tinta-2);
+      }
+
+      /* Eventos */
+      .eventos {
+        background: var(--hoja);
+        color: var(--hoja-tinta);
+      }
+      .eventos h2 {
+        color: var(--chip);
+      }
+      .eventos .lead {
+        color: #e2dcc6;
+      }
+      .car-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .car-btns {
+        display: flex;
+        gap: 10px;
+      }
+      .track {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 6px 2px 18px;
+        scrollbar-width: none;
+      }
+      .track::-webkit-scrollbar {
+        display: none;
+      }
+      .track > * {
+        scroll-snap-align: start;
+        flex: 0 0 clamp(270px, 31%, 380px);
+      }
+      .ev {
+        background: var(--crema);
+        color: var(--tinta);
+        border-radius: 28px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .ev img {
+        width: 100%;
+        aspect-ratio: 4/4.2;
+        object-fit: cover;
+        object-position: 50% 30%;
+      }
+      .ev-body {
+        padding: 22px 22px 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .tag {
+        align-self: flex-start;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: var(--mostaza);
+        color: #3a3414;
+      }
+      .tag.t2 {
+        background: #bfe3e5;
+        color: #1f4d52;
+      }
+      .tag.t3 {
+        background: var(--chip);
+        color: #4a2633;
+      }
+      .ev h3 {
+        font-size: 25px;
+        font-variation-settings: "wdth" 90;
+      }
+      .ev p {
+        margin: 0;
+        font-size: 15.5px;
+        color: var(--tinta-2);
+      }
+      .ev .fecha {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        color: var(--tinta);
+      }
+      .ev .pv {
+        font-family: var(--f-disp);
+        font-weight: 600;
+        font-size: 24px;
+      }
+      .ev .pv small {
+        font-family: var(--f-txt);
+        font-weight: 400;
+        font-size: 13px;
+        color: var(--tinta-2);
+        margin-left: 6px;
+      }
+      .ev .pill {
+        margin-top: auto;
+        align-self: flex-start;
+      }
+
+      /* Reseñas */
+      .resenas {
+        background: var(--rosa);
+      }
+      .resenas h2 {
+        color: var(--tinta);
+      }
+      .rv {
+        background: var(--papel);
+        border-radius: 28px;
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-height: 260px;
+      }
+      .stars {
+        display: flex;
+        gap: 3px;
+        color: var(--olivo);
+        font-size: 20px;
+      }
+      .stars svg {
+        fill: currentColor;
+        stroke: none;
+      }
+      .rv blockquote {
+        margin: 0;
+        font-family: var(--f-disp);
+        font-size: 21px;
+        line-height: 1.35;
+        font-weight: 500;
+        color: var(--tinta-2);
+        flex: 1;
+      }
+      .rv footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 15px;
+      }
+      .rv footer b {
+        display: block;
+      }
+      .src {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--turquesa);
+        border: 1.5px solid currentColor;
+        border-radius: 999px;
+        padding: 3px 10px;
+        white-space: nowrap;
+      }
+      .aviso {
+        font-size: 14px;
+        color: var(--tinta-2);
+        margin: 4px 0 0;
+      }
+      .resenas .track > * {
+        flex-basis: clamp(270px, 32%, 400px);
+      }
+
+      /* Ubicación */
+      .ubi {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: center;
+      }
+      .datos {
+        list-style: none;
+        padding: 0;
+        margin: 28px 0 30px;
+        display: grid;
+        gap: 18px;
+      }
+      .datos li {
+        display: grid;
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+      }
+      .datos .c {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--rosa-suave);
+        color: var(--olivo);
+        font-size: 22px;
+      }
+      .datos b {
+        display: block;
+        font-family: var(--f-disp);
+        font-weight: 600;
+        font-size: 19px;
+      }
+      .datos span {
+        color: var(--tinta-2);
+      }
+      .mapa {
+        position: relative;
+        border-radius: 36px;
+        overflow: hidden;
+        background: var(--rosa-suave);
+        aspect-ratio: 5/4;
+        border: 6px solid var(--papel);
+      }
+      .mapa > iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .mapa .pill {
+        position: absolute;
+        left: 20px;
+        bottom: 20px;
+      }
+      .mapa .note {
+        right: 22px;
+        top: 18px;
+        transform: rotate(5deg);
+        font-size: 34px;
+        background: var(--papel);
+        padding: 4px 14px 0;
+        border-radius: 12px;
+      }
+
+      /* Pago */
+      .pagos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: clamp(14px, 3vw, 36px);
+        margin-top: 12px;
+      }
+      .pago {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: var(--papel);
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 6px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 1.2;
+        box-shadow: 0 10px 24px -14px rgb(70 60 20 / 0.35);
+      }
+      .pago .ic {
+        font-size: 40px;
+        color: var(--olivo);
+      }
+      .pago:nth-child(even) {
+        transform: translateY(28px);
+      }
+      .pago-band {
+        text-align: center;
+      }
+      .pago-band .head {
+        justify-items: center;
+      }
+      @media (max-width: 600px) {
+        .pago {
+          width: 132px;
+          height: 132px;
+        }
+        .pago:nth-child(even) {
+          transform: none;
+        }
+      }
+
+      /* FAQ */
+      .faq {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: clamp(28px, 5vw, 72px);
+        align-items: start;
+      }
+      .faq details {
+        border-bottom: 1.5px solid var(--linea);
+      }
+      .faq summary {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 18px;
+        padding: 22px 0;
+        cursor: pointer;
+        font-family: var(--f-disp);
+        font-weight: 600;
+        font-size: clamp(19px, 1.8vw, 23px);
+        line-height: 1.25;
+      }
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+      .faq summary .rnd {
+        width: 40px;
+        height: 40px;
+        flex: none;
+        font-size: 18px;
+        transition:
+          transform 0.25s,
+          background 0.2s;
+      }
+      .faq details[open] summary .rnd {
+        transform: rotate(45deg);
+        background: var(--chip);
+        border-color: var(--chip);
+        color: #4a4823;
+      }
+      .faq details p {
+        margin: 0 0 22px;
+        color: var(--tinta-2);
+        max-width: 60ch;
+      }
+      @media (max-width: 860px) {
+        .ubi,
+        .faq {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Footer */
+      .pie {
+        background: var(--hoja);
+        color: var(--hoja-tinta);
+        padding: clamp(56px, 7vw, 96px) max(5vw, 18px) 28px;
+      }
+      .pie-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+        gap: 36px;
+      }
+      .pie .logo {
+        width: 96px;
+        height: 96px;
+        margin-bottom: 16px;
+      }
+      .pie p {
+        margin: 0;
+        color: #dcd5be;
+        max-width: 34ch;
+      }
+      .pie h3 {
+        font-size: 19px;
+        color: var(--chip);
+        margin-bottom: 12px;
+      }
+      .pie ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+      .pie ul a {
+        text-decoration: none;
+        color: #ede6d2;
+      }
+      .pie ul a:hover {
+        text-decoration: underline;
+      }
+      .pie .pill {
+        margin-top: 22px;
+        background: var(--chip);
+        border-color: var(--chip);
+        color: #3a2830;
+      }
+      .pie .pill .dot {
+        background: #4a4823;
+        color: var(--chip);
+      }
+      .legal {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid rgb(246 239 223 / 0.2);
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        font-size: 14px;
+        color: #c8c1aa;
+      }
+      @media (max-width: 860px) {
+        .pie-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pie-grid > div:first-child {
+          grid-column: 1/-1;
+        }
+      }
+
+      .wa {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: #2e9f5b;
+        color: #fff;
+        font-size: 30px;
+        box-shadow: 0 10px 24px -8px rgb(0 0 0 / 0.4);
+        text-decoration: none;
+        transition: transform 0.15s;
+      }
+      .wa:hover {
+        transform: scale(1.06);
+      }
+      .wa svg {
+        fill: currentColor;
+        stroke: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Íconos (line-art olivo) -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="loop" viewBox="0 0 60 100">
+        <path
+          d="M8 75C13 54 21 31 35 30c13-1 14 18 3 20-12 2-9-18 16-21"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="loop-e" viewBox="0 0 60 100">
+        <path
+          d="M6 54c22 1 37-5 37-17 0-11-17-12-22 2-6 17 6 36 33 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="14"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-left" viewBox="0 0 24 24">
+        <path d="M15 5l-7 7 7 7" />
+      </symbol>
+      <symbol id="i-right" viewBox="0 0 24 24">
+        <path d="M9 5l7 7-7 7" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol id="i-burger" viewBox="0 0 24 24">
+        <path d="M4 7h16M4 12h16M4 17h10" />
+      </symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24">
+        <path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" />
+        <path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H15.6" />
+        <path d="M8 3.5c-1 1.3 1 2 0 3.5M12 3.5c-1 1.3 1 2 0 3.5" />
+      </symbol>
+      <symbol id="i-frame" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="15" rx="1.5" />
+        <path d="M6.5 15.5l3.5-4.5 3 3.5 2-2 2.5 3" />
+        <circle cx="16" cy="8.5" r="1.4" />
+      </symbol>
+      <symbol id="i-paw" viewBox="0 0 24 24">
+        <ellipse cx="6" cy="10.5" rx="1.7" ry="2.2" />
+        <ellipse cx="10" cy="6.5" rx="1.7" ry="2.2" />
+        <ellipse cx="14.5" cy="6.5" rx="1.7" ry="2.2" />
+        <ellipse cx="18.3" cy="10.5" rx="1.7" ry="2.2" />
+        <path
+          d="M8 17.5c0-3 2-5.3 4.2-5.3s4.2 2.3 4.2 5.3c0 2-2 2.3-4.2 2.3S8 19.5 8 17.5z"
+        />
+      </symbol>
+      <symbol id="i-brush" viewBox="0 0 24 24">
+        <path d="M5 10h10v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" />
+        <path d="M15 12h1.3a2 2 0 0 1 0 4H15" />
+        <path d="M19.5 3.5l-6 6.5" />
+        <path d="M13.5 10c-.8.2-1.4.8-1.6 1.6" />
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V6l10-2v12" />
+        <circle cx="6.5" cy="18" r="2.5" />
+        <circle cx="16.5" cy="16" r="2.5" />
+      </symbol>
+      <symbol id="i-ig" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.2" cy="6.8" r=".6" fill="currentColor" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s-7-6.4-7-11.6a7 7 0 0 1 14 0C19 14.6 12 21 12 21z" />
+        <circle cx="12" cy="9.5" r="2.5" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
+      </symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24">
+        <path d="M20 11.5a8 8 0 0 1-11.8 7L4 19.7l1.3-4A8 8 0 1 1 20 11.5z" />
+      </symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24">
+        <rect x="4" y="5.5" width="16" height="14" rx="2" />
+        <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
+      </symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24">
+        <rect x="2.5" y="6" width="19" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.8" />
+        <path d="M6 9.5v.01M18 14.5v.01" />
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 24 24">
+        <rect x="2.5" y="5" width="19" height="14" rx="2.2" />
+        <path d="M2.5 10h19M6 15h4" />
+      </symbol>
+      <symbol id="i-transfer" viewBox="0 0 24 24">
+        <path d="M4 8.5h15l-3.5-3.5M20 15.5H5l3.5 3.5" />
+      </symbol>
+      <symbol id="i-roll" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" />
+        <path
+          d="M12 12a1.6 1.6 0 1 1 1.6 1.6 3.4 3.4 0 1 1-3.4-3.4 5.2 5.2 0 1 1-5.2 5.2"
+        />
+      </symbol>
+      <symbol id="i-pancake" viewBox="0 0 24 24">
+        <ellipse cx="12" cy="17" rx="8.5" ry="2.5" />
+        <path
+          d="M3.5 14.5c0 1.4 3.8 2.5 8.5 2.5s8.5-1.1 8.5-2.5M5 11.5c0 1.3 3.1 2.3 7 2.3s7-1 7-2.3c0-1.3-3.1-2.3-7-2.3s-7 1-7 2.3z"
+        />
+        <path d="M12 9.2V7c1.5-.2 2.5-1.2 2.5-2.5" />
+      </symbol>
+      <symbol id="i-cake" viewBox="0 0 24 24">
+        <path d="M4 19.5h16M5 19.5V13h14v6.5" />
+        <path
+          d="M5 15.5c1.2 1.2 2.3 1.2 3.5 0s2.3-1.2 3.5 0 2.3 1.2 3.5 0 2.3-1.2 3.5 0"
+        />
+        <path d="M9 13V9.5h6V13M12 9.5V7" />
+        <path d="M12 4.2c-.7.8-.7 1.6 0 2.3.7-.7.7-1.5 0-2.3z" />
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path
+          d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"
+        />
+      </symbol>
+      <symbol id="i-wa" viewBox="0 0 32 32">
+        <path
+          d="M16 3.5A12.4 12.4 0 0 0 5.3 22.3L3.6 28.5l6.4-1.7A12.4 12.4 0 1 0 16 3.5zm0 22.6c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.2 10.2 0 1 1 16 26.1zm5.6-7.6c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.4 8.4 0 0 1-4.2-3.7c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.8.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7 2 .9 2.8.9 3.8.8.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"
+        />
+      </symbol>
+    </svg>
+
+    <header class="top" id="top">
+      <div class="wrap">
+        <a class="logo" href="#inicio" aria-label="Cariño Mío Café, inicio"
+          ><img src="img/logo.png" alt="" width="56" height="56"
+        /></a>
+        <button
+          class="burger"
+          id="burger"
+          aria-expanded="false"
+          aria-controls="nav"
+          aria-label="Abrir navegación"
+        >
+          <svg class="ic"><use href="#i-burger" /></svg>
+        </button>
+        <ul class="nav" id="nav">
+          <li><a href="#menu">Menú</a></li>
+          <li><a href="#espacio">Nuestro espacio</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#ubicacion">Ubicación</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <a
+          class="ig"
+          href="https://www.instagram.com/carinomio_cafe/"
+          aria-label="Instagram @carinomio_cafe"
+          ><svg class="ic"><use href="#i-ig" /></svg
+        ></a>
+        <a class="pill" href="#menu"
+          ><span class="dot"
+            ><svg class="ic"><use href="#i-arrow" /></svg></span
+          >Ver menú</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <section class="hero band" id="inicio">
+        <div class="wrap">
+          <h1 class="wm" aria-label="Cariño Mío Café">
+            <span class="w" aria-hidden="true"
+              ><i style="--i: 0">c</i><i style="--i: 1">a</i
+              ><i class="lp" style="--i: 2"
+                ><svg><use href="#loop" /></svg></i
+              ><i style="--i: 3">i</i><i style="--i: 4">ñ</i
+              ><i style="--i: 5">o</i></span
+            >
+            <span class="w" aria-hidden="true"
+              ><i style="--i: 6">m</i><i style="--i: 7">í</i
+              ><i style="--i: 8">o</i></span
+            >
+          </h1>
+          <div class="hero-grid">
+            <div>
+              <p class="tagline">
+                Café de especialidad, amor para compartir y creatividad ✨☕
+              </p>
+              <div class="ctas">
+                <a class="pill" href="#menu"
+                  ><span class="dot"
+                    ><svg class="ic"><use href="#i-arrow" /></svg></span
+                  >Ver menú</a
+                >
+                <a class="pill alt" href="#espacio"
+                  ><span class="dot"
+                    ><svg class="ic"><use href="#i-arrow" /></svg></span
+                  >Conoce nuestro espacio</a
+                >
+              </div>
+            </div>
+            <div class="arch">
+              <img
+                src="img/brioche-patio.jpg"
+                alt="Pan brioche con frutos rojos y mascarpone en una mesa del patio, con flores frescas y sombrilla crema"
+                width="725"
+                height="815"
+              />
+              <span class="note note-pet"
+                >Pet friendly 🐾
+                <svg viewBox="0 0 70 46" aria-hidden="true">
+                  <path d="M4 6c16 2 34 10 48 30M52 36l-1-11M52 36l-11-2" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="fleco" aria-hidden="true"></div>
+
+      <section class="band" aria-labelledby="dif-t">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="dif-t">Un café que también es galería</h2>
+            <p class="lead">
+              Vienes por un buen café y te encuentras arte en las paredes,
+              música en vivo y una mesa para pintar tu propia taza.
+            </p>
+          </div>
+          <div class="ben-row">
+            <svg
+              class="ben-line"
+              viewBox="0 0 1000 150"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M125 75C200 0 300 0 375 75s175 75 250 0 175-75 250 0" />
+            </svg>
+            <div class="ben">
+              <div class="c">
+                <svg class="ic"><use href="#i-cup" /></svg>
+              </div>
+              <h3>Café de especialidad</h3>
+              <p>
+                Espresso, métodos V60, Chemex y prensa, y una barra de cold
+                brew.
+              </p>
+            </div>
+            <div class="ben">
+              <div class="c">
+                <svg class="ic"><use href="#i-frame" /></svg>
+              </div>
+              <h3>Café Galería</h3>
+              <p>Arte en las paredes y eventos en vivo entre semana y fines.</p>
+            </div>
+            <div class="ben">
+              <div class="c">
+                <svg class="ic"><use href="#i-paw" /></svg>
+              </div>
+              <h3>Pet friendly</h3>
+              <p>Tu lomito también es bienvenido.</p>
+            </div>
+            <div class="ben">
+              <div class="c">
+                <svg class="ic"><use href="#i-brush" /></svg>
+              </div>
+              <h3>Talleres creativos</h3>
+              <p>
+                "Pinta tu taza": personalizas tu pieza de cerámica con bebida
+                incluida.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band rayas" id="espacio" aria-labelledby="esp-t">
+        <div class="wrap">
+          <div class="espacio-head">
+            <h2 id="esp-t"><span class="mano">nuestro</span>espacio</h2>
+            <p class="lead">
+              Afuera, un patio con muro verde olivo, sombrillas crema, mesas de
+              madera y flores frescas en cada mesa. Adentro, sillones turquesa,
+              manteles floreados y cuadros por todos lados. Un lugar para tomar
+              café, ver arte y compartir momentos creativos.
+            </p>
+          </div>
+          <div class="mosaic" id="mosaic"></div>
+        </div>
+      </section>
+
+      <section
+        class="band rayas"
+        id="menu"
+        aria-labelledby="menu-t"
+        style="padding-top: 0"
+      >
+        <div class="wrap">
+          <div class="menu-head">
+            <div>
+              <h2 class="menu-word" id="menu-t" aria-label="Nuestro menú">
+                <span class="mano" aria-hidden="true">nuestro</span
+                ><span aria-hidden="true"
+                  >m<i class="lp" style="font-style: normal"
+                    ><svg><use href="#loop-e" /></svg></i
+                  >nú</span
+                >
+              </h2>
+              <p class="menu-sub">
+                Combinación de café, creatividad, diseño y comida deliciosa
+              </p>
+            </div>
+            <svg
+              class="tazas"
+              viewBox="0 0 220 260"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M40 190h120v18a42 42 0 0 1-42 42H82a42 42 0 0 1-42-42z"
+                fill="var(--papel)"
+              />
+              <path d="M160 196c26 0 26 36-2 36" />
+              <path
+                d="M50 142h112v16a34 34 0 0 1-34 34H84a34 34 0 0 1-34-34z"
+                fill="var(--rosa)"
+              />
+              <path d="M162 148c20 0 20 28-2 28" />
+              <path
+                d="M62 94h96v16a30 30 0 0 1-30 30H92a30 30 0 0 1-30-30z"
+                fill="var(--papel)"
+              />
+              <path d="M158 100c18 0 18 24-2 24" />
+              <path d="M52 214q8-7 16 0t16 0 16 0 16 0 16 0 16 0" />
+              <path d="M68 112q7-6 14 0t14 0 14 0 14 0 14 0" />
+              <path
+                d="M92 80c-7-9 7-14 0-24M112 80c-7-9 7-14 0-24M132 80c-7-9 7-14 0-24"
+              />
+              <path d="M30 252L78 70M52 256l48-182" stroke-width="3.5" />
+              <path
+                d="M35 232l22 4M41 210l22 4M46 189l22 4M52 167l22 4M58 146l22 4M64 124l22 4M69 102l22 4M75 81l22 4"
+              />
+              <path d="M18 226a8 8 0 1 1 8 8 5 5 0 1 1-5-5" />
+              <path d="M8 240q14 5 30-2M10 232l-5-9M14 231l-1-10" />
+            </svg>
+          </div>
+
+          <div class="casa" aria-labelledby="casa-t">
+            <div>
+              <span class="k">bebida de la casa</span>
+              <h3 id="casa-t">Arma tu Latte mi corazón</h3>
+              <output class="precio" id="precio" aria-live="polite">$75</output>
+              <fieldset class="opts">
+                <legend>Sabor</legend>
+                <div class="chips" id="sabores"></div>
+              </fieldset>
+              <fieldset class="opts">
+                <legend>Leche</legend>
+                <div class="chips">
+                  <label class="chip"
+                    ><input type="radio" name="leche" value="0" checked /><span
+                      >Entera</span
+                    ></label
+                  >
+                  <label class="chip"
+                    ><input type="radio" name="leche" value="15" /><span
+                      >Vegetal +$15</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="opts">
+                <legend>Extra</legend>
+                <div class="chips">
+                  <label class="chip"
+                    ><input type="checkbox" id="shot" value="16" /><span
+                      >Shot de espresso +$16</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
+              <a class="pill" id="pedir" href="#"
+                ><span class="dot"
+                  ><svg class="ic"><use href="#i-chat" /></svg></span
+                >Pedir por WhatsApp</a
+              >
+            </div>
+            <svg
+              class="taza"
+              viewBox="0 0 240 230"
+              role="img"
+              aria-label="Taza de latte"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <ellipse cx="120" cy="206" rx="98" ry="15" fill="var(--papel)" />
+              <path
+                d="M100 40c-9-11 9-17 0-30M124 40c-9-11 9-17 0-30M148 40c-9-11 9-17 0-30"
+                stroke-width="3"
+              />
+              <path d="M196 92c34-6 42 48 0 56" stroke-width="4" />
+              <path
+                class="liq"
+                id="liq"
+                d="M42 66h156l-9 90a44 44 0 0 1-44 40H95a44 44 0 0 1-44-40z"
+                fill="#C59A6D"
+              />
+              <ellipse cx="120" cy="66" rx="78" ry="13" fill="#FFF4E4" />
+              <path
+                d="M120 74c-12-7-16-14-9-17 4-1.5 7 1 9 3.5 2-2.5 5-5 9-3.5 7 3 3 10-9 17z"
+                fill="#E7C9A6"
+                stroke-width="2"
+              />
+              <path
+                d="M64 120q9-7 18 0t18 0 18 0 18 0 18 0 18 0"
+                stroke="#FFF4E4"
+                stroke-width="3"
+              />
+            </svg>
+            <div class="acomp">
+              <p>Acompáñalo con</p>
+              <div class="mini">
+                <span class="c"
+                  ><svg class="ic"><use href="#i-roll" /></svg
+                ></span>
+                <div><b>Rol de canela</b><small>Sencillo, $49</small></div>
+              </div>
+              <div class="mini">
+                <span class="c"
+                  ><svg class="ic"><use href="#i-pancake" /></svg
+                ></span>
+                <div>
+                  <b>Brillo Mío</b><small>12 mini hot cakes, $85</small>
+                </div>
+              </div>
+              <div class="mini">
+                <span class="c"
+                  ><svg class="ic"><use href="#i-cake" /></svg
+                ></span>
+                <div>
+                  <b>Cheesecake all day</b
+                  ><small>Pregunta por los sabores</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grupos" role="tablist" aria-label="Tipo de menú">
+            <button role="tab" aria-selected="true" data-g="b" id="g-b">
+              Bebidas
+            </button>
+            <button role="tab" aria-selected="false" data-g="c" id="g-c">
+              Comida
+            </button>
+          </div>
+          <div
+            class="cats"
+            role="tablist"
+            aria-label="Categorías"
+            id="cats"
+          ></div>
+          <div
+            class="panel"
+            role="tabpanel"
+            id="panel"
+            aria-live="polite"
+          ></div>
+          <p class="menu-nota">
+            Precios en pesos mexicanos. Cada ingrediente extra tiene costo
+            adicional.
+          </p>
+        </div>
+      </section>
+
+      <section class="band eventos" id="eventos" aria-labelledby="ev-t">
+        <div class="wrap" data-carousel>
+          <div class="car-top head">
+            <div style="display: grid; gap: 14px">
+              <h2 id="ev-t">Eventos y talleres</h2>
+              <p class="lead">
+                Música en vivo, talleres para pintar tu propia taza y brunch
+                creativos. Anunciamos cada fecha nueva en Instagram.
+              </p>
+            </div>
+            <div class="car-btns">
+              <button class="rnd prev" aria-label="Evento anterior">
+                <svg class="ic"><use href="#i-left" /></svg></button
+              ><button class="rnd next" aria-label="Evento siguiente">
+                <svg class="ic"><use href="#i-right" /></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="track"
+            id="ev-track"
+            tabindex="0"
+            aria-label="Eventos"
+          ></div>
+        </div>
+      </section>
+
+      <div
+        class="fleco"
+        aria-hidden="true"
+        style="
+          transform: scaleY(-1);
+          margin-block: -1px;
+          background-color: var(--hoja);
+        "
+      ></div>
+      <section class="band resenas" id="resenas" aria-labelledby="rv-t">
+        <div class="wrap" data-carousel>
+          <div class="car-top head">
+            <div style="display: grid; gap: 14px">
+              <h2 id="rv-t">No lo digas de nuestra parte</h2>
+              <p class="aviso">
+                Espacio listo para las reseñas reales de Google e Instagram.
+              </p>
+            </div>
+            <div class="car-btns">
+              <button class="rnd prev" aria-label="Reseña anterior">
+                <svg class="ic"><use href="#i-left" /></svg></button
+              ><button class="rnd next" aria-label="Reseña siguiente">
+                <svg class="ic"><use href="#i-right" /></svg>
+              </button>
+            </div>
+          </div>
+          <div
+            class="track"
+            id="rv-track"
+            tabindex="0"
+            aria-label="Reseñas"
+          ></div>
+        </div>
+      </section>
+      <div class="fleco" aria-hidden="true"></div>
+
+      <section class="band" id="ubicacion" aria-labelledby="ubi-t">
+        <div class="wrap ubi">
+          <div>
+            <h2 id="ubi-t">Ven a vernos</h2>
+            <ul class="datos" id="contacto">
+              <li>
+                <span class="c"
+                  ><svg class="ic"><use href="#i-pin" /></svg
+                ></span>
+                <div><b>Dirección</b><span data-cafe="direccion"></span></div>
+              </li>
+              <li>
+                <span class="c"
+                  ><svg class="ic"><use href="#i-clock" /></svg
+                ></span>
+                <div><b>Horario</b><span data-cafe="horario"></span></div>
+              </li>
+              <li>
+                <span class="c"
+                  ><svg class="ic"><use href="#i-chat" /></svg
+                ></span>
+                <div><b>WhatsApp</b><span data-cafe="telefono"></span></div>
+              </li>
+              <li>
+                <span class="c"
+                  ><svg class="ic"><use href="#i-ig" /></svg
+                ></span>
+                <div>
+                  <b>Instagram</b
+                  ><span
+                    ><a href="https://www.instagram.com/carinomio_cafe/"
+                      >@carinomio_cafe</a
+                    ></span
+                  >
+                </div>
+              </li>
+            </ul>
+            <a class="pill alt" data-wa href="#"
+              ><span class="dot"
+                ><svg class="ic"><use href="#i-chat" /></svg></span
+              >Escríbenos</a
+            >
+          </div>
+          <div class="mapa">
+            <!-- Mapa de calles (!5e0). Si lo prefieres en satélite, cambia !5e0 por !5e1 dentro del src. -->
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d238.15092353056775!2d-99.18959458656337!3d20.24500950744297!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d17da1fd201123%3A0x2bf64c29188743cc!2zQ2FyacOxbyBNw61vIENhZsOp!5e0!3m2!1ses-419!2smx!4v1795924544610!5m2!1ses-419!2smx"
+              title="Ubicación de Cariño Mío Café en Google Maps"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+            <span class="note">trae a tu lomito 🐾</span>
+            <a class="pill" data-maps href="#"
+              ><span class="dot"
+                ><svg class="ic"><use href="#i-pin" /></svg></span
+              >Abrir en Google Maps</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="band rayas pago-band" aria-labelledby="pago-t">
+        <div class="wrap">
+          <div class="head"><h2 id="pago-t">Paga como prefieras</h2></div>
+          <div class="pagos">
+            <div class="pago">
+              <svg class="ic"><use href="#i-cash" /></svg>Efectivo
+            </div>
+            <div class="pago">
+              <svg class="ic"><use href="#i-card" /></svg>Tarjeta<br />de débito
+            </div>
+            <div class="pago">
+              <svg class="ic"><use href="#i-card" /></svg>Tarjeta<br />de
+              crédito
+            </div>
+            <div class="pago">
+              <svg class="ic"><use href="#i-transfer" /></svg>Transferencia
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="faq-t">
+        <div class="wrap faq">
+          <div class="head">
+            <h2 id="faq-t">Preguntas frecuentes</h2>
+            <p class="lead">
+              ¿Algo más? Escríbenos por WhatsApp o mándanos mensaje en
+              Instagram.
+            </p>
+          </div>
+          <div id="faq-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="pie">
+      <div class="wrap">
+        <div class="pie-grid">
+          <div>
+            <img
+              class="logo"
+              src="img/logo.png"
+              alt="Cariño Mío Café"
+              width="96"
+              height="96"
+            />
+            <p>Café de especialidad, amor para compartir y creatividad ✨☕</p>
+            <a class="pill" href="https://www.instagram.com/carinomio_cafe/"
+              ><span class="dot"
+                ><svg class="ic"><use href="#i-ig" /></svg></span
+              >Síguenos en Instagram</a
+            >
+          </div>
+          <div>
+            <h3>Navegación</h3>
+            <ul>
+              <li><a href="#menu">Menú</a></li>
+              <li><a href="#espacio">Nuestro espacio</a></li>
+              <li><a href="#eventos">Eventos</a></li>
+              <li><a href="#resenas">Reseñas</a></li>
+              <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contacto</h3>
+            <ul>
+              <li>Dirección: <span data-cafe="direccion"></span></li>
+              <li>WhatsApp: <span data-cafe="telefono"></span></li>
+              <li>Horario: <span data-cafe="horario"></span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Redes</h3>
+            <ul>
+              <li>
+                <a href="https://www.instagram.com/carinomio_cafe/"
+                  >Instagram @carinomio_cafe</a
+                >
+              </li>
+              <li><a data-wa href="#">WhatsApp</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="legal">
+          <span>© <span id="anio"></span> Cariño Mío Café Galería</span
+          ><span>Pet friendly 🐾</span>
+        </div>
+      </div>
+    </footer>
+
+    <a class="wa" data-wa href="#" aria-label="Escríbenos por WhatsApp"
+      ><svg class="ic"><use href="#i-wa" /></svg
+    ></a>
+
+    <dialog class="lb" id="lb" aria-label="Foto ampliada">
+      <figure>
+        <img id="lb-img" alt="" />
+        <figcaption id="lb-cap"></figcaption>
+      </figure>
+      <div class="lb-bar">
+        <button class="rnd" id="lb-prev" aria-label="Foto anterior">
+          <svg class="ic"><use href="#i-left" /></svg>
+        </button>
+        <button class="rnd" id="lb-close" aria-label="Cerrar">
+          <svg class="ic"><use href="#i-close" /></svg>
+        </button>
+        <button class="rnd" id="lb-next" aria-label="Foto siguiente">
+          <svg class="ic"><use href="#i-right" /></svg>
+        </button>
+      </div>
+    </dialog>
+
+    <script>
+      {
+        /* ===== Datos del café: llenar aquí lo pendiente ===== */
+        const CAFE = {
+          whatsapp: "", // ej. '5217711234567' (código de país + número, sin espacios)
+          telefono: "Por confirmar",
+          direccion: "Por confirmar",
+          horario: "Por confirmar",
+          instagram: "https://www.instagram.com/carinomio_cafe/",
+          // Mejor pega aquí el enlace de Google Maps > Compartir > Copiar vínculo (https://maps.app.goo.gl/...)
+          maps: 'https://maps.app.goo.gl/suPZCn1nTTdxJwdNA',
+        };
+        const waLink = (txt) =>
+          CAFE.whatsapp
+            ? `https://wa.me/${CAFE.whatsapp}?text=${encodeURIComponent(txt || "¡Hola, Cariño Mío! ")}`
+            : CAFE.instagram;
+        document
+          .querySelectorAll("[data-cafe]")
+          .forEach((el) => (el.textContent = CAFE[el.dataset.cafe]));
+        document
+          .querySelectorAll("[data-wa]")
+          .forEach((a) => (a.href = waLink()));
+        document
+          .querySelectorAll("[data-maps]")
+          .forEach((a) => (a.href = CAFE.maps));
+        document.getElementById("anio").textContent = new Date().getFullYear();
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const esc = (s) =>
+          String(s).replace(
+            /[&<>"]/g,
+            (c) =>
+              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+
+        /* ===== Header ===== */
+        const top = document.getElementById("top"),
+          nav = document.getElementById("nav"),
+          burger = document.getElementById("burger");
+        addEventListener(
+          "scroll",
+          () => top.classList.toggle("scrolled", scrollY > 8),
+          { passive: true },
+        );
+        burger.addEventListener("click", () => {
+          const o = nav.classList.toggle("open");
+          burger.setAttribute("aria-expanded", o);
+        });
+        nav.addEventListener("click", (e) => {
+          if (e.target.closest("a")) {
+            nav.classList.remove("open");
+            burger.setAttribute("aria-expanded", false);
+          }
+        });
+
+        /* ===== Galería ===== */
+        const FOTOS = [
+          [
+            "interior-galeria",
+            "Interior con sillas turquesa y cuadros en las paredes",
+          ],
+          ["latte-mantel", "Latte sobre mantel floreado con flores frescas"],
+          ["barra-flores", "Mesa de bebidas con flores, jarra y cítricos"],
+          ["arte-mesa", "Pintura de una mesa servida, parte de la galería"],
+          ["bowls-fruta", "Bowls de fruta con mango, pitaya y frutos rojos"],
+          ["cuadros-pared", "Cuadros de la galería en la pared"],
+          ["brioche-patio", "Pan brioche con frutos rojos en el patio"],
+          [
+            "postre-charola",
+            "Postre con fresas y flores comestibles en charola de plata",
+          ],
+          ["waffles-pastel", "Waffles, pastel de chocolate y mini postres"],
+        ];
+        const mosaic = document.getElementById("mosaic");
+        mosaic.innerHTML = FOTOS.map(
+          ([f, a], i) =>
+            `<button data-i="${i}" aria-label="Ampliar: ${esc(a)}"><img src="img/${f}.jpg" alt="${esc(a)}" loading="lazy"></button>`,
+        ).join("");
+        const lb = document.getElementById("lb"),
+          lbImg = document.getElementById("lb-img"),
+          lbCap = document.getElementById("lb-cap");
+        let cur = 0;
+        const show = (i) => {
+          cur = (i + FOTOS.length) % FOTOS.length;
+          lbImg.src = `img/${FOTOS[cur][0]}.jpg`;
+          lbImg.alt = FOTOS[cur][1];
+          lbCap.textContent = FOTOS[cur][1];
+        };
+        mosaic.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          show(+b.dataset.i);
+          lb.showModal();
+        });
+        document.getElementById("lb-prev").onclick = () => show(cur - 1);
+        document.getElementById("lb-next").onclick = () => show(cur + 1);
+        document.getElementById("lb-close").onclick = () => lb.close();
+        lb.addEventListener("click", (e) => {
+          if (e.target === lb) lb.close();
+        });
+        lb.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") show(cur + 1);
+          if (e.key === "ArrowLeft") show(cur - 1);
+        });
+
+        /* ===== Menú (transcrito de la carta real) =====
+   item: [nombre, descripción, precio, tipo]
+   precio: número | texto | [[etiqueta, número], ...]                       */
+        const S = (c, g) => [
+          ["Chico", c],
+          ["Grande", g],
+        ];
+        const MENU = [
+          {
+            id: "barra",
+            g: "b",
+            n: "Barra de café",
+            i: [
+              ["Espresso", "", 45],
+              ["Espresso cortado", "", 50],
+              ["Americano", "", S(40, 50)],
+              ["Flat White", "", 60],
+              ["Latte", "", S(52, 67)],
+              ["Capuchino", "", S(50, 65)],
+              ["Moka", "", S(52, 67)],
+            ],
+          },
+          {
+            id: "calientes",
+            g: "b",
+            n: "Calientes",
+            i: [
+              [
+                "Latte mi corazón",
+                "(con sabor)",
+                [
+                  ["Oreo", 75],
+                  ["Coco", 69],
+                  ["Avellana", 75],
+                  ["Bombón", 75],
+                  ["Canela", 67],
+                ],
+              ],
+              [
+                "Capuchino on Top",
+                "(con sabor)",
+                [
+                  ["Mazapán", 72],
+                  ["Vainilla francesa", 79],
+                  ["Crema irlandesa", 79],
+                  ["Caramelo", 75],
+                ],
+              ],
+            ],
+          },
+          {
+            id: "metodos",
+            g: "b",
+            n: "Métodos",
+            i: [
+              ["V60", "", 70],
+              ["Chemex", "", 70],
+              ["Prensa francesa", "", 70],
+            ],
+          },
+          {
+            id: "coldbrew",
+            g: "b",
+            n: "Cold Brew Bar",
+            i: [
+              ["Cold Brew", "", 75],
+              ["Cold Brew Foam", "", 85],
+              ["Cold Brew Tonic", "", 75],
+              [
+                "Brewjito de sol",
+                "(cold brew, mineral y sabor)",
+                [
+                  ["Orange", 70],
+                  ["Mango", 70],
+                  ["Lemon", 70],
+                  ["Maracuyá", 70],
+                ],
+              ],
+            ],
+          },
+          {
+            id: "especiales",
+            g: "b",
+            n: "Especiales",
+            note: "frío o caliente",
+            i: [
+              ["Chai Latte", "", 75],
+              ["Posdata", "(chai rosa)", 75],
+              ["Matcha Latte", "", 75],
+              ["Blue Matcha", "", 75],
+              ["Taro", "", 75],
+              ["Golden Milk", "", 80],
+              ["Dirty Matcha", "(matcha + espresso)", 85],
+              ["Dirty Chai", "(chai + espresso)", 85],
+            ],
+          },
+          {
+            id: "infusiones",
+            g: "b",
+            n: "Infusiones",
+            note: "frío o caliente",
+            i: [
+              ["Tisanas", "(pregunta por sabores disponibles)", 60],
+              ["Tés", "(pregunta por sabores disponibles)", 35],
+            ],
+          },
+          {
+            id: "chocolate",
+            g: "b",
+            n: "Chocolate",
+            i: [
+              ["Obscuro caliente", "", S(52, 67)],
+              ["Chocobombón mi amor", "", 73],
+              ["Frío", "", 67],
+              ["Blanco", "", 75],
+            ],
+          },
+          {
+            id: "embotellados",
+            g: "b",
+            n: "Embotellados",
+            i: [
+              ["Botella de agua", "", 20],
+              ["Perrier", "", 59],
+              ["Topo Chico", "", 49],
+            ],
+          },
+          {
+            id: "extras",
+            g: "b",
+            n: "Extras",
+            i: [
+              ["Leche vegetal", "", 15],
+              ["Tacita de leche", "", 10],
+              ["Shot de espresso", "", 16],
+            ],
+          },
+          {
+            id: "frios",
+            g: "b",
+            n: "Fríos pal Cora",
+            note: "agrega boba tea +$15",
+            i: [
+              ["Affogato Hora de Oro", "", 75],
+              ["Honey Black", "", 60],
+              ["Mango Peace", "(mango + yogurt + cúrcuma + cardamomo)", 75],
+              ["Ice Chai Mango", "(chai + mango)", 80],
+              ["Ice Matcha Mango", "(matcha + mango)", 80],
+              ["Corazón de Matcha", "(strawberry matcha)", 80],
+              ["Honolulu", "(coconut matcha)", 85],
+              ["Buen Augurio", "(nutella iced latte)", 75],
+              ["Oye Chica", "(oreo dalgona latte)", 80],
+              ["Atravesao", "(caramel machiato)", 75],
+              ["Lady Hu", "(lotus latte)", 89],
+              ["María María", "(tiramisú latte)", 85],
+              ["Berry Good", "(vanilla latte)", 75],
+              ["El Cielo", "(nubes de crema + blue matcha)", 80],
+              ["Cloud Latte", "(vanilla ice cream + latte)", 85],
+            ],
+          },
+          {
+            id: "drinks",
+            g: "b",
+            n: "Drinks",
+            note: "con alcohol",
+            i: [
+              ["Carajillo", "", 89],
+              ["Mojito", "", 89],
+              ["Mil Amores Mojito", "(de frutos rojos)", 95],
+              ["Gin & Tonic", "", 105],
+              ["Chula Chula Gin", "(de frutos rojos)", 115],
+              ["Mezcalina", "(pregunta por sabores disponibles)", "Pregunta"],
+              [
+                "Vino tinto",
+                "",
+                [
+                  ["Copa", 70],
+                  ["Botella", 250],
+                ],
+              ],
+              ["Clericot en jarra", "", 300],
+              ["Cerveza artesanal", "(según disponibilidad)", "Pregunta"],
+            ],
+          },
+          {
+            id: "refreshing",
+            g: "b",
+            n: "¡Oh Refreshing!",
+            note: "sodas naturales, perlas explosivas +$15",
+            i: [
+              ["Limonada", "", 45],
+              [
+                "Limonada Cariño Mío",
+                "(fresa + berries + menta + mineral)",
+                60,
+              ],
+              ["Naranjada", "", 55],
+              ["Cha Cha Chá", "(mineral + maracuyá)", 55],
+              ["Sonámbula", "(lavanda + mineral)", 60],
+              ["Fiu Fiu", "(mango + mineral)", 60],
+            ],
+          },
+          {
+            id: "malteadas",
+            g: "b",
+            n: "Malteadas",
+            i: [["Malteada", "(fresa, vainilla o chocolate)", 65]],
+          },
+          {
+            id: "mocktails",
+            g: "b",
+            n: "Mocktails",
+            note: "sin alcohol",
+            i: [
+              ["Jaimito Twiz", "(matcha + limón + menta)", 70],
+              [
+                "Studio Swing",
+                "(infusión de cáscara de café, naranja y tónica)",
+                70,
+              ],
+              ["La Magia", "(oleo saccharum, besitos de hada y mineral)", 75],
+            ],
+          },
+          {
+            id: "frappes",
+            g: "b",
+            n: "Frappes",
+            i: [
+              ["Taro", "", 75],
+              ["Matcha", "", 75],
+              ["Chai", "", 75],
+              ["Nutella", "", 79],
+              ["Oreo", "", 75],
+              ["Mazapán", "", 75],
+              ["Capuchino Clásico", "", 65],
+              ["Moka", "", 67],
+              ["Caramelo", "", 75],
+              ["Pica Fresa", "", 79],
+            ],
+          },
+
+          {
+            id: "bowls",
+            g: "c",
+            n: "Bowls de yogurt",
+            i: [
+              [
+                "TQM",
+                "(mix de semillas + fresas + berries + miel de abeja)",
+                89,
+              ],
+              [
+                "Deja Vú",
+                "(mix de semillas + plátano + durazno + fruta de temporada + miel de abeja)",
+                89,
+              ],
+            ],
+          },
+          {
+            id: "entrepanes",
+            g: "c",
+            n: "Entrepanes & snacks",
+            i: [
+              [
+                "Dulce Jarochito",
+                "(dip de mayonesa + queso crema + tiras de tocino caramelizado + queso gouda + espinaca + aguacate + tomate) con ensalada fresca",
+                95,
+                "Bagel",
+              ],
+              [
+                "Bagel Mama",
+                "(roast beef + queso cheddar + mostaza dijón + espinaca + cebolla caramelizada) con papas fritas",
+                115,
+                "Bagel",
+              ],
+              [
+                "Front Street",
+                "(de arrachera, aderezo de mayonesa + frijolitos + queso Oaxaca + aguacate + lechuga + tomate + cebolla caramelizada) con papas",
+                105,
+                "Baguette",
+              ],
+              [
+                "Abrazo Laaargo",
+                "(pollo a la plancha + queso manchego + mix de lechuga + tomate + pepino + aguacate) con ensalada",
+                95,
+                "Baguette",
+              ],
+              [
+                "Todo Good",
+                "(tocino y jamón de pavo + queso gouda + aguacate + tomate + mix de lechuga) con ensalada",
+                90,
+                "Baguette",
+              ],
+              [
+                "Cuernito",
+                "(frijoles + queso Oaxaca + jamón de pavo + pepino + espinaca + lechuga) con papas",
+                85,
+                "Cuernito",
+              ],
+              [
+                "Chao Chao",
+                "(pollo a la plancha + pesto + tomate + lechuga + queso mozzarella) con ensalada fresca",
+                120,
+                "Chapata",
+              ],
+              [
+                "Becerros Pa'ti",
+                "(jamón serrano + queso de cabra + tomate cherry + espinaca + mayonesa) con ensalada fresca",
+                120,
+                "Chapata",
+              ],
+              [
+                "Club Sandwich",
+                "(manchego + jamón + queso americano + lechuga + espinaca + tomate + aguacate) con papas",
+                95,
+                "Sandwich",
+              ],
+              [
+                "Bailando Juntos",
+                "(pollo a la plancha + gouda + tomate + lechuga + espinaca + aguacate) con papas",
+                95,
+                "Sandwich",
+              ],
+              [
+                "Tantito Sol",
+                "(2 pz, queso de cabra + espinaca + jamón serrano + tomate cherry) con ensalada fresca",
+                125,
+                "Toast",
+              ],
+            ],
+          },
+          {
+            id: "hotcakes",
+            g: "c",
+            n: "Hotcakes",
+            note: "3 piezas",
+            i: [
+              [
+                "LA LA LA",
+                "(miel maple + mantequilla + fruta de temporada)",
+                80,
+              ],
+              [
+                "Dancing Queen",
+                "(queso crema + lotus + plátano + almendra)",
+                110,
+              ],
+              ["Atravesao", "(nutella o cajeta + fresa + plátano + nuez)", 90],
+              [
+                "Cherry on Top",
+                "(compota de berries + queso crema + nuez macerada + fresa)",
+                99,
+              ],
+              [
+                "Esponjositos Pop Up",
+                "(infladitos con mermelada + lechera + helado + plátano + galleta + lunetas)",
+                75,
+              ],
+              [
+                "Baby Cacao",
+                "(masa de cocoa + plátano + helado + lechera)",
+                99,
+              ],
+            ],
+          },
+          {
+            id: "minihot",
+            g: "c",
+            n: "Mini hot cake",
+            i: [
+              [
+                "Brillo Mío",
+                "(12 mini piezas, elige 2 complementos: fresa, plátano, durazno, manzana, nutella, lechera, miel maple, mermelada o chocolate)",
+                85,
+              ],
+            ],
+          },
+          {
+            id: "bisquet",
+            g: "c",
+            n: "Bisquet",
+            i: [
+              [
+                "Bisquet a la plancha",
+                "(elige 1 o 2: fresa, plátano, mermelada de fresa, queso crema, cajeta o nutella)",
+                65,
+              ],
+            ],
+          },
+          {
+            id: "rol",
+            g: "c",
+            n: "Rol de canela",
+            i: [["Rol de canela sencillo", "", 49]],
+          },
+          {
+            id: "cheesecake",
+            g: "c",
+            n: "Cheesecake all day",
+            i: [
+              [
+                "Cheesecake",
+                "(pregunta por los sabores disponibles)",
+                "Pregunta",
+              ],
+            ],
+          },
+          {
+            id: "panfrances",
+            g: "c",
+            n: "Pan francés",
+            i: [
+              [
+                "Tradicional Sol",
+                "(3 pz de pan de grano artesanal + miel maple + lechera + fresa + plátano + frutos rojos)",
+                85,
+              ],
+              [
+                "Superguay",
+                "(3 pz de pan de grano artesanal relleno de nutella + chocolate + fresa + plátano + helado)",
+                95,
+              ],
+              [
+                "Te Extraño, Extraño",
+                "(pan brioche + compota de berries + queso mascarpone + nuez macerada)",
+                120,
+              ],
+              ["Cliché", "(pan brioche de tiramisú)", 110],
+              [
+                "Hora de Oro",
+                "(pan brioche + cajeta + plátano + queso crema + almendra + helado)",
+                100,
+              ],
+            ],
+          },
+          {
+            id: "salados",
+            g: "c",
+            n: "Salados",
+            i: [
+              [
+                "Los Rumberos",
+                "(tiras de tocino + miel maple + huevo estrellado + azúcar glass)",
+                105,
+              ],
+            ],
+          },
+          {
+            id: "ensaladas",
+            g: "c",
+            n: "Ensaladas",
+            i: [
+              [
+                "Recuerdo Atemporal",
+                "(mix de lechugas + manzana + arándanos + fresa + berries + queso de cabra + almendra + vinagreta)",
+                110,
+              ],
+              [
+                "Happy Renné",
+                "(mix de lechugas + jamón serrano + durazno + fresa + tomate cherry + queso de cabra + vinagre balsámico)",
+                120,
+              ],
+              [
+                "Pollito Feliz",
+                "(mix de lechugas + pollo a la plancha + pepino + aguacate + tomate cherry + panela + manzana + crotones + cacahuate)",
+                99,
+              ],
+              [
+                "Pues, Aquí Nomás",
+                "(mix de lechugas + jamón + tocino + panela + fresa + manzana + crotones + tomate cherry + aguacate)",
+                99,
+              ],
+            ],
+          },
+          {
+            id: "hamburguesas",
+            g: "c",
+            n: "Hamburguesas",
+            i: [
+              ["Smash Burguer", "", 135],
+              ["Hamburguesita pa' los Peques", "", 89],
+            ],
+          },
+          {
+            id: "mexa",
+            g: "c",
+            n: "Lo Mexa Mexa & Pa' Pachanguear",
+            i: [
+              ["THE NORTEÑO", "", 129, "Burrito"],
+              ["Chulos", "", 129, "Nachos"],
+              [
+                "La Gozadera",
+                "(5 pz, elige salsa: BBQ, búfalo o especiales)",
+                90,
+                "Alitas",
+              ],
+              ["Naturalitas", "", 70, "Papas a la francesa"],
+              ["Bailaditas", "", 75, "Papas a la francesa"],
+              [
+                "Molletes sencillos",
+                "(proteína extra: chorizo +$15, tocino +$15, arrachera +$25)",
+                75,
+                "Molletes",
+              ],
+              ["Sincronizadas", "", 79],
+              ["Bolognesa Sr.", "", 120, "Pasta"],
+              ["Alfredo Twiz", "", 120, "Pasta"],
+              ["Macarena", "", 120, "Pasta"],
+              ["Enchiladas Suizas", "", 120],
+            ],
+          },
+        ];
+        const precio = (p) => (typeof p === "number" ? `$${p}` : esc(p));
+        const itemHTML = ([n, d, p, k]) => {
+          const multi = Array.isArray(p);
+          return (
+            `<li class="item"><div class="l1"><h4>${esc(n)}</h4>${multi ? "" : `<span class="fill"></span><span class="p">${precio(p)}</span>`}</div>` +
+            (k ? `<span class="kind">${esc(k)}</span>` : "") +
+            (d ? `<p class="d">${esc(d)}</p>` : "") +
+            (multi
+              ? `<div class="ps">${p.map(([l, v]) => `<span>${esc(l)} <b>$${v}</b></span>`).join("")}</div>`
+              : "") +
+            `</li>`
+          );
+        };
+        const cats = document.getElementById("cats"),
+          panel = document.getElementById("panel");
+        let grupo = "b",
+          catActual = "barra";
+        const pintarPanel = () => {
+          const c = MENU.find((x) => x.id === catActual);
+          panel.setAttribute("aria-labelledby", "c-" + c.id);
+          panel.innerHTML = `<div class="panel-head"><h3>${esc(c.n)}</h3>${c.note ? `<p>${esc(c.note)}</p>` : ""}</div><ul class="items">${c.i.map(itemHTML).join("")}</ul>`;
+          cats
+            .querySelectorAll("button")
+            .forEach((b) =>
+              b.setAttribute("aria-selected", b.dataset.id === catActual),
+            );
+        };
+        const pintarCats = () => {
+          cats.innerHTML = MENU.filter((c) => c.g === grupo)
+            .map(
+              (c) =>
+                `<button role="tab" id="c-${c.id}" data-id="${c.id}" aria-controls="panel">${esc(c.n)}</button>`,
+            )
+            .join("");
+          cats.scrollLeft = 0;
+          pintarPanel();
+        };
+        cats.addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+          catActual = b.dataset.id;
+          pintarPanel();
+          b.scrollIntoView({
+            block: "nearest",
+            inline: "nearest",
+            behavior: reduce ? "auto" : "smooth",
+          });
+        });
+        document.querySelectorAll(".grupos button").forEach((b) =>
+          b.addEventListener("click", () => {
+            grupo = b.dataset.g;
+            catActual = MENU.find((c) => c.g === grupo).id;
+            document
+              .querySelectorAll(".grupos button")
+              .forEach((x) => x.setAttribute("aria-selected", x === b));
+            pintarCats();
+          }),
+        );
+        pintarCats();
+
+        /* ===== Arma tu latte ===== */
+        const SABORES = [
+          ["Oreo", 75, "#8F7E73"],
+          ["Coco", 69, "#EFE3CC"],
+          ["Avellana", 75, "#C59A6D"],
+          ["Bombón", 75, "#F0B8C6"],
+          ["Canela", 67, "#B8763F"],
+        ];
+        document.getElementById("sabores").innerHTML = SABORES.map(
+          ([n, p], i) =>
+            `<label class="chip"><input type="radio" name="sabor" value="${i}" ${i === 2 ? "checked" : ""}><span>${n} $${p}</span></label>`,
+        ).join("");
+        const casa = document.querySelector(".casa"),
+          out = document.getElementById("precio"),
+          liq = document.getElementById("liq"),
+          pedir = document.getElementById("pedir");
+        const calcular = () => {
+          const s = SABORES[+casa.querySelector("[name=sabor]:checked").value];
+          const leche = +casa.querySelector("[name=leche]:checked").value;
+          const shot = document.getElementById("shot").checked;
+          const total = s[1] + leche + (shot ? 16 : 0);
+          if (out.textContent !== `$${total}`) {
+            out.textContent = `$${total}`;
+            if (!reduce) {
+              out.classList.remove("bump");
+              void out.offsetWidth;
+              out.classList.add("bump");
+            }
+          }
+          liq.setAttribute("fill", s[2]);
+          pedir.href = waLink(
+            `¡Hola, Cariño Mío! Quiero un Latte mi corazón de ${s[0]}${leche ? " con leche vegetal" : ""}${shot ? " y shot extra de espresso" : ""} ($${total}).`,
+          );
+        };
+        casa.addEventListener("change", calcular);
+        calcular();
+
+        /* ===== Eventos ===== */
+        const EVENTOS = [
+          {
+            img: "pinta-tu-taza",
+            tag: "Taller",
+            t: "",
+            n: "Pinta tu taza",
+            d: "Personaliza tu taza de cerámica con pintura acrílica. Incluye taza, mantelito, pinceles, pinturas ilimitadas y bebida a elegir.",
+            p: "$199",
+            pn: "última edición",
+          },
+          {
+            img: "javier-en-vivo",
+            tag: "Música en vivo",
+            t: "t2",
+            n: "Tardes en vivo",
+            d: "Artistas locales tocando en el café, como Javier Hernández en nuestra última fecha. Llega temprano por buena mesa.",
+            p: "",
+            pn: "",
+          },
+          {
+            img: "arte-mesa",
+            tag: "Brunch creativo",
+            t: "t3",
+            n: "Personaliza tu pieza",
+            d: "Edición especial: pieza en blanco, pintura acrílica, laca para sellar y materiales, más brunch completo con café americano, bowl de frutos, chilaquiles y postre.",
+            p: "$315",
+            pn: "última edición",
+          },
+        ];
+        document.getElementById("ev-track").innerHTML = EVENTOS.map(
+          (e) => `<article class="ev">
+  <img src="img/${e.img}.jpg" alt="" loading="lazy">
+  <div class="ev-body"><span class="tag ${e.t}">${e.tag}</span><h3>${e.n}</h3><p>${e.d}</p>
+  ${e.p ? `<span class="pv">${e.p}<small>${e.pn}</small></span>` : ""}
+  <span class="fecha"><svg class="ic"><use href="#i-cal"/></svg>Próxima fecha: por anunciar</span>
+  <a class="pill" href="${waLink(`¡Hola! Quiero reservar mi lugar para: ${e.n}`)}"><span class="dot"><svg class="ic"><use href="#i-arrow"/></svg></span>Reserva tu lugar</a></div></article>`,
+        ).join("");
+
+        /* ===== Reseñas (plantillas: reemplazar con reseñas reales) ===== */
+        const RESENAS = [
+          {
+            txt: "Aquí va una reseña real de Google Maps.",
+            who: "Nombre de quien la escribió",
+            src: "Google",
+          },
+          {
+            txt: "Aquí va un comentario real de Instagram.",
+            who: "@usuario",
+            src: "Instagram",
+          },
+          {
+            txt: "Aquí va otra reseña real de Google Maps.",
+            who: "Nombre de quien la escribió",
+            src: "Google",
+          },
+        ];
+        const star = '<svg class="ic"><use href="#i-star"/></svg>';
+        document.getElementById("rv-track").innerHTML = RESENAS.map(
+          (r) =>
+            `<article class="rv"><div class="stars" aria-label="5 de 5 estrellas">${star.repeat(5)}</div><blockquote>${esc(r.txt)}</blockquote><footer><b>${esc(r.who)}</b><span class="src">${esc(r.src)}</span></footer></article>`,
+        ).join("");
+
+        /* ===== Carruseles ===== */
+        document.querySelectorAll("[data-carousel]").forEach((c) => {
+          const t = c.querySelector(".track");
+          const paso = () => {
+            const k = t.firstElementChild;
+            return k ? k.getBoundingClientRect().width + 20 : 300;
+          };
+          const ir = (d) =>
+            t.scrollBy({
+              left: d * paso(),
+              behavior: reduce ? "auto" : "smooth",
+            });
+          c.querySelector(".prev").addEventListener("click", () => ir(-1));
+          c.querySelector(".next").addEventListener("click", () => ir(1));
+          t.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowRight") {
+              e.preventDefault();
+              ir(1);
+            }
+            if (e.key === "ArrowLeft") {
+              e.preventDefault();
+              ir(-1);
+            }
+          });
+        });
+
+        /* ===== FAQ (acordeón) ===== */
+        const FAQ = [
+          [
+            '¿Qué es un "Café Galería"?',
+            "Es una cafetería que también funciona como espacio de arte: hay obra en las paredes y seguido organizamos música en vivo y talleres creativos. Vienes por un café y te quedas al plan.",
+          ],
+          [
+            '¿Cómo puedo reservar un taller de "Pinta tu taza"?',
+            "Escríbenos por WhatsApp o mándanos mensaje en Instagram. Cada taller se anuncia en @carinomio_cafe con su fecha, precio y lo que incluye.",
+          ],
+          ["¿Son pet friendly?", "Sí. Tu lomito es bienvenido en Cariño Mío."],
+          [
+            "¿Tienen opciones veganas o sin gluten?",
+            "Cualquier bebida se puede pedir con leche vegetal (+$15). Para opciones veganas o sin gluten en comida, pregúntanos en barra y te decimos qué lleva cada platillo.",
+          ],
+          [
+            "¿Aceptan reservaciones para el patio?",
+            "Escríbenos por WhatsApp con el día, la hora y cuántas personas son, y te confirmamos disponibilidad.",
+          ],
+          [
+            "¿Dónde veo las fechas de los próximos eventos?",
+            "En nuestro Instagram @carinomio_cafe publicamos cada evento y taller con su fecha.",
+          ],
+        ];
+        const faq = document.getElementById("faq-list");
+        faq.innerHTML = FAQ.map(
+          ([q, a]) =>
+            `<details name="faq"><summary>${esc(q)}<span class="rnd" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary><p>${esc(a)}</p></details>`,
+        ).join("");
+        faq.addEventListener(
+          "toggle",
+          (e) => {
+            if (e.target.open)
+              faq.querySelectorAll("details[open]").forEach((d) => {
+                if (d !== e.target) d.open = false;
+              });
+          },
+          true,
+        );
+      }
+    </script>
+  </body>
+</html>
